@@ -34,7 +34,9 @@ public class ThrowingDiscItem extends Item {
         player.getCooldownTracker().setCooldown(this, 10);
 
         if (!world.isRemote) {
-            ThrowingDiscEntity disc = new ThrowingDiscEntity(world, player, itemStack, this.tier, hand);
+            ItemStack singleStack = itemStack.copy();
+            singleStack.setCount(1);
+            ThrowingDiscEntity disc = new ThrowingDiscEntity(world, player, singleStack, this.tier, hand);
             disc.shoot(player, player.rotationPitch, player.rotationYaw, 0.0F, 1.1F, 0.1F);
             world.spawnEntity(disc);
         }

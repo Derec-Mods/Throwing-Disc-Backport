@@ -55,7 +55,9 @@ public class ThrowingDiscEntity extends ThrowableItemProjectile {
     public ThrowingDiscEntity(Level level, double x, double y, double z, ItemStack stack, ThrowingDiscTier tier) {
         super(ModEntities.THROWING_DISC, level);
         this.setPos(x, y, z);
-        this.setItem(stack.copy());
+        ItemStack singleStack = stack.copy();
+        singleStack.setCount(1);
+        this.setItem(singleStack);
         this.tier = tier;
         this.setNoGravity(true);
         this.dispensed = true;
@@ -63,7 +65,9 @@ public class ThrowingDiscEntity extends ThrowableItemProjectile {
 
     public ThrowingDiscEntity(Level level, LivingEntity shooter, ItemStack stack, ThrowingDiscTier tier, InteractionHand hand) {
         super(ModEntities.THROWING_DISC, shooter, level);
-        this.setItem(stack.copy());
+        ItemStack singleStack = stack.copy();
+        singleStack.setCount(1);
+        this.setItem(singleStack);
         this.tier = tier;
         this.thrownHand = hand;
         this.ownerUUID = shooter.getUUID();
@@ -71,6 +75,17 @@ public class ThrowingDiscEntity extends ThrowableItemProjectile {
         if (!level.isClientSide()) {
             ACTIVE_DISCS.add(this);
         }
+    }
+
+    @Override
+    public ItemStack getItem() {
+        ItemStack item = super.getItem();
+        if (item.getCount() != 1) {
+            ItemStack copy = item.copy();
+            copy.setCount(1);
+            return copy;
+        }
+        return item;
     }
 
     public ThrowingDiscTier getTier() {

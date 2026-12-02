@@ -65,7 +65,12 @@ public class ThrowingDiscEntity extends EntityThrowable implements IEntityAdditi
     }
 
     public ItemStack getDiscStack() {
-        return this.discStack.isEmpty() ? new ItemStack(ModItems.IRON_THROWING_DISC) : this.discStack;
+        if (this.discStack.isEmpty()) {
+            return new ItemStack(ModItems.IRON_THROWING_DISC);
+        }
+        ItemStack copy = this.discStack.copy();
+        copy.setCount(1);
+        return copy;
     }
 
     public ItemStack getItem() {
@@ -140,7 +145,6 @@ public class ThrowingDiscEntity extends EntityThrowable implements IEntityAdditi
                 EntityPlayer player = (EntityPlayer) owner;
                 if (!player.capabilities.isCreativeMode) {
                     ItemStack returnStack = this.getDiscStack();
-                    returnStack.setCount(1);
                     if (!player.inventory.addItemStackToInventory(returnStack)) {
                         player.dropItem(returnStack, false);
                     }
@@ -343,6 +347,9 @@ public class ThrowingDiscEntity extends EntityThrowable implements IEntityAdditi
         }
         if (compound.hasKey("DiscStack")) {
             this.discStack = new ItemStack(compound.getCompoundTag("DiscStack"));
+            if (!this.discStack.isEmpty()) {
+                this.discStack.setCount(1);
+            }
         }
         if (compound.hasUniqueId("OwnerUUID")) {
             this.ownerUUID = compound.getUniqueId("OwnerUUID");
@@ -358,6 +365,9 @@ public class ThrowingDiscEntity extends EntityThrowable implements IEntityAdditi
     @Override
     public void readSpawnData(ByteBuf buffer) {
         this.discStack = ByteBufUtils.readItemStack(buffer);
+        if (!this.discStack.isEmpty()) {
+            this.discStack.setCount(1);
+        }
         int tierIdx = buffer.readInt();
         if (tierIdx >= 0 && tierIdx < ThrowingDiscTier.values().length) {
             this.tier = ThrowingDiscTier.values()[tierIdx];

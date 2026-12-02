@@ -34,6 +34,7 @@ public class ThrowingDiscEntity extends EntityThrowable {
     public ThrowingDiscEntity(World world, EntityLivingBase thrower, ItemStack stack, ThrowingDiscTier tier) {
         super(world, thrower);
         this.itemStack = stack.copy();
+        this.itemStack.stackSize = 1;
         this.tier = tier;
         this.ownerUUID = thrower.getUniqueID();
         setSize(0.5F, 0.2F);
@@ -91,7 +92,9 @@ public class ThrowingDiscEntity extends EntityThrowable {
         if (this.itemStack == null) {
             this.itemStack = new ItemStack(getItem());
         }
-        return this.itemStack;
+        ItemStack copy = this.itemStack.copy();
+        copy.stackSize = 1;
+        return copy;
     }
 
     @Override
@@ -300,6 +303,9 @@ public class ThrowingDiscEntity extends EntityThrowable {
         }
         if (nbt.hasKey("Item")) {
             this.itemStack = ItemStack.loadItemStackFromNBT(nbt.getCompoundTag("Item"));
+            if (this.itemStack != null) {
+                this.itemStack.stackSize = 1;
+            }
         }
         if (nbt.hasKey("OwnerUUID")) {
             try {

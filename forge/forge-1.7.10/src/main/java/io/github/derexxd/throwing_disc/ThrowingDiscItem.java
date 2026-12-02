@@ -27,7 +27,9 @@ public class ThrowingDiscItem extends Item {
         world.playSoundAtEntity(player, "random.bow", 0.8F, 0.8F / (itemRand.nextFloat() * 0.4F + 0.8F));
 
         if (!world.isRemote) {
-            ThrowingDiscEntity disc = new ThrowingDiscEntity(world, player, itemStack, this.tier);
+            ItemStack singleStack = itemStack.copy();
+            singleStack.stackSize = 1;
+            ThrowingDiscEntity disc = new ThrowingDiscEntity(world, player, singleStack, this.tier);
             world.spawnEntityInWorld(disc);
         }
 

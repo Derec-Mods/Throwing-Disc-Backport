@@ -30,7 +30,9 @@ public class ThrowingDiscItem extends Item {
         player.getCooldowns().addCooldown(this, 10);
 
         if (!level.isClientSide) {
-            ThrowingDiscEntity disc = new ThrowingDiscEntity(level, player, itemStack, this.tier, hand);
+            ItemStack singleStack = itemStack.copy();
+            singleStack.setCount(1);
+            ThrowingDiscEntity disc = new ThrowingDiscEntity(level, player, singleStack, this.tier, hand);
             disc.shootFromRotation(player, player.xRot, player.yRot, 0.0F, 1.1F, 0.1F);
             level.addFreshEntity(disc);
         }

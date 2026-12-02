@@ -53,7 +53,9 @@ public class ThrowingDiscEntity extends ProjectileItemEntity {
 
     public ThrowingDiscEntity(World level, LivingEntity shooter, ItemStack stack, ThrowingDiscTier tier, Hand hand) {
         super(ModEntities.THROWING_DISC.get(), shooter, level);
-        this.setItem(stack.copy());
+        ItemStack singleStack = stack.copy();
+        singleStack.setCount(1);
+        this.setItem(singleStack);
         this.tier = tier;
         this.thrownHand = hand;
         this.ownerUUID = shooter.getUUID();
@@ -61,6 +63,17 @@ public class ThrowingDiscEntity extends ProjectileItemEntity {
         if (!level.isClientSide) {
             ACTIVE_DISCS.add(this);
         }
+    }
+
+    @Override
+    public ItemStack getItem() {
+        ItemStack item = super.getItem();
+        if (item.getCount() != 1) {
+            ItemStack copy = item.copy();
+            copy.setCount(1);
+            return copy;
+        }
+        return item;
     }
 
     public ThrowingDiscTier getTier() {
