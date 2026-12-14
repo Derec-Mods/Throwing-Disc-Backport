@@ -174,7 +174,8 @@ public class ThrowingDiscEntity extends EntityThrowable implements IEntityAdditi
                     EntityPlayer player = (EntityPlayer) owner;
                     if (!player.capabilities.isCreativeMode) {
                         ItemStack returnStack = this.getDiscStack();
-                        if (player.getHeldItem(this.thrownHand).isEmpty()) {
+                        boolean validHandSlot = this.thrownHand == EnumHand.OFF_HAND || (player.inventory != null && player.inventory.currentItem >= 0 && player.inventory.currentItem < player.inventory.mainInventory.size());
+                        if (validHandSlot && player.getHeldItem(this.thrownHand).isEmpty()) {
                             player.setHeldItem(this.thrownHand, returnStack);
                         } else if (!player.inventory.addItemStackToInventory(returnStack)) {
                             player.dropItem(returnStack, false);
